@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "294541997816",
+    "project_id": "smartinterestx-9b476",
+    "storage_bucket": "smartinterestx-9b476.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:294541997816:android:060e71dce27837998aed0d",
+        "android_client_info": {
+          "package_name": "com.example.login_page"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAemvxtJ7GTez3TEnXI1NpS1V8sj_mCkGw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

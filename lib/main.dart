@@ -1,50 +1,63 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(const LoginPage());
+import 'providers/auth_provider.dart';
+import 'providers/contact_provider.dart';
+import 'providers/transaction_provider.dart';
+import 'screens/splash_screen.dart';       
+import 'firebase_options.dart'; // <--- ADD THIS    // ← new entry point
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const SmartInterestXApp());
 }
 
-class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+class SmartInterestXApp extends StatelessWidget {
+  const SmartInterestXApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          //MainAxisAlignment: MainAxisAlignment.center,
-          title: Text("Instagram"),
-        ),
-
-        body: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              TextField(
-                decoration: InputDecoration(
-                  labelText: "Enter your username, email or phone number",
-                  border: OutlineInputBorder(),
-                ),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),       // ← new
+        ChangeNotifierProvider(create: (_) => ContactProvider()),
+        ChangeNotifierProvider(create: (_) => TransactionProvider()),
+      ],
+      child: MaterialApp(
+        title: 'SmartInterestX',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF1565C0),
+          ),
+          useMaterial3: true,
+          appBarTheme: const AppBarTheme(
+            centerTitle: true,
+            elevation: 0,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size(double.infinity, 50),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
               ),
-
-              SizedBox(height: 20.0),
-
-              TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: "Enter your password",
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              SizedBox(height: 20.0),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ElevatedButton(onPressed: () {}, child: Text("Log in", )),
-                ],
-              ),
-            ],
+            ),
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
           ),
         ),
+        home: const SplashScreen(),             // ← was AppStartup
       ),
     );
   }
